@@ -1,0 +1,21 @@
+[
+  {
+    "file": "my-malayalam-song.mp3",
+    "title": "Song title",
+    "artist": "Singer or composer",
+    "language": "Malayalam",
+    "source": "Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Example.ogg",
+    "license": "Public domain"
+  },
+  {
+    "file": "my-english-song.mp3",
+    "title": "Song title",
+    "artist": "Artist name",
+    "language": "English",
+    "source": "ccMixter",
+    "link": "https://ccmixter.org/files/artist/12345",
+    "license": "CC BY 4.0",
+    "licenseLink": "https://creativecommons.org/licenses/by/4.0/"
+  }
+]

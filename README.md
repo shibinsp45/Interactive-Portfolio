@@ -40,10 +40,13 @@ The monitor opens a full portfolio page with:
 The sparkle button at the bottom opens a menu of everything below.
 
 ### 6. Music
-- Put on the headphones on the desk (to the right of the keyboard) to listen.
-- Original lofi tracks are generated live by a synth in the browser: *Desk lamp*, *Rain on the window*, *Late render*, *Sunday sketches*. There are no samples or recordings.
+- Put on the headphones on the desk (to the right of the keyboard) to listen. Nothing plays until you do.
+- **Nine songs** come from the `music/` folder: "Chocolate", "Midnight Bliss", "Quiet Bounce", "gingersweet", "Time Travel", "Bright Days", "Fen", "My Darkest Hour" and "Before You Sleep". The player shows a credit line for the song that is playing.
+- Songs are listed under a heading for each language (Malayalam first, then English, then the rest), and you can add your own (see "Add your own songs" below).
+- The original lofi pieces are generated live by a synth in the browser: *Desk lamp*, *Rain on the window*, *Late render*, *Sunday sketches*. There are no samples or recordings.
 - Play and pause, previous and next, a volume slider, a track list and a live visualiser.
 - *Side B* is a hidden track. It unlocks when you find the cassette in the room.
+- The same songs also appear in the phone's Music app.
 
 ### 7. Phone
 A working phone on the desk, with a lock screen, home screen and hardware buttons (silent switch, volume, side button, camera control).
@@ -121,6 +124,7 @@ The page respects your system's reduced-motion setting, nothing plays sound unti
 ```
 index.html   the whole site: room, renderer, interactions and case studies
 img/         case study images, the memory game image and the 360° view images
+music/       the songs and playlist.json, the list of them
 .nojekyll    tells GitHub Pages to serve the files as they are
 ```
 
@@ -137,10 +141,37 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000 in your browser.
 
+## Add your own songs (Malayalam, English or any language)
+
+The music player has nine songs and the lofi pieces the browser plays itself. You can add more songs. They show up in the playlist under a heading for each language, Malayalam first, then English, with a credit line for the song that's playing.
+
+1. **Pick songs you're allowed to share.** Check the license on each song's own page. Use songs that are public domain or under CC0, CC BY or CC BY-SA, or songs you own. Copyrighted film or album songs can't go on a public website. Good places to look:
+   - Malayalam: [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Audio_files_in_Malayalam). Old recordings are often public domain, and each file's page shows its license.
+   - English: [ccMixter](https://ccmixter.org), [Free Music Archive](https://freemusicarchive.org) (sign in to download), [Wikimedia Commons](https://commons.wikimedia.org).
+2. **Download them as MP3.** MP3 plays in every browser, including iPhone Safari. On Wikimedia Commons, an `.ogg` file's page lists an MP3 version under "Transcode status".
+3. **Put the files in the `music/` folder.** Short names without spaces work best, for example `onam-song.mp3`. Keep each file under about 10 MB.
+4. **List them in `music/playlist.json`.** Copy the format from `music/playlist.example.json`:
+
+   ```json
+   [
+     { "file": "my-malayalam-song.mp3", "title": "Song title", "artist": "Singer or composer",
+       "language": "Malayalam", "source": "Wikimedia Commons",
+       "link": "https://commons.wikimedia.org/wiki/File:Example.ogg", "license": "Public domain" },
+     { "file": "my-english-song.mp3", "title": "Song title", "artist": "Artist name",
+       "language": "English", "source": "ccMixter", "link": "https://ccmixter.org/files/artist/12345",
+       "license": "CC BY 4.0", "licenseLink": "https://creativecommons.org/licenses/by/4.0/" }
+   ]
+   ```
+
+   `file`, `title` and `language` are needed. `artist`, `source`, `link`, `license` and `licenseLink` make up the credit line, and a CC BY license requires that credit. Separate the entries with commas and leave no comma after the last one. If the file has a mistake, the player ignores the songs and keeps the lofi pieces.
+5. **Upload the site again** (Vercel or GitHub). To try it on your computer first, start the local web server described above. The songs don't load when you open `index.html` by double-clicking it.
+
+Visitors still hear nothing until they put on the headphones on the desk, and the songs also appear in the phone's Music app.
+
 ## Put it online with GitHub Pages
 
 1. Create a new repository on GitHub.
-2. Upload everything in this folder to it: `index.html`, the `img` folder, `README.md` and `.nojekyll`. You can drag them onto the repository page, or push them with git.
+2. Upload everything in this folder to it: `index.html`, the `img` folder, the `music` folder, `README.md` and `.nojekyll`. You can drag them onto the repository page, or push them with git.
 3. In the repository, go to **Settings → Pages**. Under "Build and deployment", choose **Deploy from a branch**, then the `main` branch and the `/ (root)` folder. Save.
 4. After a minute or two, the site appears at `https://<your-username>.github.io/<repository-name>/`.
 
@@ -150,7 +181,9 @@ Then open http://localhost:8000 in your browser.
 
 - The 3D room, its baked lighting and the WebGL renderer come from **"Lit Room" by @felix**, an artifact on claude.ai. This portfolio is built on top of that work.
 - The portfolio content, case studies and the added interactions are by Shibin SP.
-- The music is played by a synth in the browser. There are no samples or recordings.
+- Songs in `music/`: "Chocolate" by Lukrembo, "Midnight Bliss" by Moavii, "Quiet Bounce" by Aventure and "gingersweet" by massobeats, from [Free To Use](https://freetouse.com/music) under the [Free To Use license](https://freetouse.com/license). The player credits each one while it plays. Free To Use's free license is written for videos. Check whether a website needs their Commercial Plan or a single-track license.
+- "Time Travel", "Bright Days", "Fen", "My Darkest Hour" and "Before You Sleep" by u_5v7tonufva, from [Pixabay](https://pixabay.com/music/) under the [Pixabay Content License](https://pixabay.com/service/license-summary/), which needs no credit. The player credits them anyway.
+- The other lofi pieces are played by a synth in the browser, with no samples or recordings.
 - Built with help from Claude.
 
 Before you make this repository public, check that you have permission to share the "Lit Room" room and renderer, and keep the credit above.
